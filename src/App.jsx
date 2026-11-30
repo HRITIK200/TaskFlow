@@ -5,10 +5,14 @@ import {
   Navigate,
 } from "react-router-dom";
 
+import { Toaster } from "sonner";
+
 import DashboardLayout from "./layouts/DashboardLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import { lazy, Suspense } from "react";
+
+
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Tasks = lazy(() => import("./pages/Tasks"));
@@ -17,6 +21,8 @@ const Settings = lazy(() => import("./pages/Settings"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 import NotFound from "./pages/NotFound";
+
+
 
 function App() {
   return (
@@ -60,6 +66,13 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
+
+      <Toaster
+        position="top-right"
+        richColors
+        closeButton
+        duration={3000}
+      />
     </BrowserRouter>
   );
 }

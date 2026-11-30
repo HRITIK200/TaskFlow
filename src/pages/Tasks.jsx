@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { ListTodo } from "lucide-react";
 
 import TaskForm from "../components/TaskForm";
 import TaskList from "../components/TaskList";
@@ -241,12 +242,29 @@ function Tasks() {
         </span>
       </div>
 
-      <TaskList
-        tasks={currentTasks}
-        onEdit={handleEditTask}
-        onDelete={handleDeleteTask}
-        onStatusChange={handleStatusChange}
-      />
+      {currentTasks.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+          
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-100">
+            <ListTodo className="text-blue-600" size={26} />
+          </div>
+
+          <h3 className="mt-4 text-lg font-semibold text-slate-900">
+            No tasks found
+          </h3>
+
+          <p className="mt-2 text-sm text-slate-500">
+            Try adjusting your search or filter to find what you're looking for.
+          </p>
+        </div>
+      ) : (
+        <TaskList
+          tasks={currentTasks}
+          onEdit={handleEditTask}
+          onDelete={handleDeleteTask}
+          onStatusChange={handleStatusChange}
+        />
+      )}
 
       {totalPages > 1 && (
         <div className="mt-8 flex items-center justify-center gap-5">
